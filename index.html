@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T5 Truck Cool Box - Shentou Mobility</title>
+<style>
+    /* 哑光黑主题变量 (Matte Black Theme) */
+    :root {
+        --bg-matte-dark: #0a0a0a;
+        --bg-matte-light: #1a1a1a;
+        --panel-matte: rgba(30, 30, 30, 0.65);
+        --border-matte: rgba(255, 255, 255, 0.06);
+        --text-white: rgba(245, 245, 245, 1);
+        --text-muted: rgba(160, 160, 160, 1);
+        --accent-blue: #2563eb;
+        --accent-light: #60a5fa;
+        --accent-teal: #14b8a6; /* 为冷箱增加一丝代表冷链的青色点缀 */
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    
+    body {
+        background: linear-gradient(135deg, var(--bg-matte-light) 0%, var(--bg-matte-dark) 100%);
+        color: var(--text-white);
+        line-height: 1.6;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+    
+    /* 玻璃拟态卡片公共样式 */
+    .glass-panel {
+        background: var(--panel-matte);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--border-matte);
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    }
+
+    /* 首屏 Hero Section */
+    .hero {
+        position: relative;
+        height: 75vh;
+        /* 背景图：冷箱展示图1 */
+        background: url('T5 Truck冷箱展示图1 copy.jpg') center/cover no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 0 5%;
+    }
+    .hero-overlay {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: linear-gradient(to right, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.4) 100%);
+    }
+    .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 750px;
+    }
+    .hero-content h2 { font-size: 1.5rem; color: var(--accent-teal); margin-bottom: 10px; letter-spacing: 1px; text-transform: uppercase; }
+    .hero-content h1 { font-size: 3.5rem; margin-bottom: 20px; color: var(--text-white); line-height: 1.1; }
+    .hero-content p { font-size: 1.3rem; color: #cbd5e1; border-left: 4px solid var(--accent-teal); padding-left: 15px; }
+
+    /* Core Performance (核心性能指标区) */
+    .section-title { text-align: center; font-size: 2.2rem; margin-bottom: 50px; color: var(--text-white); }
+    
+    .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+        margin-bottom: 80px;
+    }
+    .kpi-card {
+        padding: 30px 20px;
+        text-align: center;
+        transition: transform 0.3s ease;
+        border-top: 3px solid transparent;
+    }
+    .kpi-card:hover { transform: translateY(-5px); border-top-color: var(--accent-teal); }
+    .kpi-number { font-size: 2.5rem; font-weight: bold; color: var(--text-white); margin-bottom: 10px; }
+    .kpi-number span { font-size: 1.2rem; color: var(--accent-teal); font-weight: normal; }
+    .kpi-desc { font-size: 1rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;}
+
+    /* Product Highlights (技术亮点拆解区) */
+    .split-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        align-items: center;
+        margin-bottom: 80px;
+    }
+    .highlight-list { display: flex; flex-direction: column; gap: 30px; }
+    .highlight-item {
+        background: rgba(20,20,20,0.5);
+        padding: 25px;
+        border-radius: 8px;
+        border-left: 4px solid var(--accent-teal);
+    }
+    .highlight-item h3 { font-size: 1.4rem; color: var(--text-white); margin-bottom: 10px; }
+    .highlight-item p { color: var(--text-muted); font-size: 1.05rem; }
+    
+    .split-img-box { position: relative; }
+    .split-img { 
+        width: 100%; 
+        border-radius: 12px; 
+        box-shadow: 0 20px 50px rgba(0,0,0,0.9);
+        border: 1px solid var(--border-matte); 
+        background: #fff;
+    }
+
+    /* Validation Cases (案例展示区) */
+    .cases-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin-bottom: 60px;
+    }
+    .case-card {
+        padding: 40px;
+        background: linear-gradient(180deg, rgba(30,30,30,0.8) 0%, rgba(15,15,15,0.9) 100%);
+        border-radius: 12px;
+        border: 1px solid var(--border-matte);
+        position: relative;
+        overflow: hidden;
+    }
+    .case-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 4px;
+        background: linear-gradient(90deg, var(--accent-blue), var(--accent-teal));
+    }
+    .case-tag {
+        display: inline-block;
+        padding: 5px 12px;
+        background: rgba(20, 184, 166, 0.15);
+        color: var(--accent-teal);
+        font-size: 0.85rem;
+        font-weight: bold;
+        border-radius: 20px;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+    }
+    .case-card h3 { font-size: 1.5rem; margin-bottom: 15px; color: var(--text-white); }
+    .case-card p { color: var(--text-muted); font-size: 1.05rem; }
+
+    /* 响应式调整 */
+    @media (max-width: 900px) {
+        .kpi-grid, .cases-grid { grid-template-columns: repeat(2, 1fr); }
+        .split-section { grid-template-columns: 1fr; }
+        .hero-content h1 { font-size: 2.5rem; }
+    }
+    @media (max-width: 600px) {
+        .kpi-grid, .cases-grid { grid-template-columns: 1fr; }
+    }
+</style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h2>Shentou FRP Refrigerated Truck Body</h2>
+            <h1>Unmatched Thermal Insulation</h1>
+            <p>Protecting Your High-Value Cargo in Any Climate. Superior insulation powered by over 20 years of U.S. composite technology.</p>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <h2 class="section-title">Core Performance Metrics</h2>
+        <div class="kpi-grid">
+            <div class="glass-panel kpi-card">
+                <div class="kpi-number">≤0.03<span> W/(m·K)</span></div>
+                <div class="kpi-desc">Ultra-low Thermal Conductivity</div>
+            </div>
+            <div class="glass-panel kpi-card">
+                <div class="kpi-number">80<span>mm</span></div>
+                <div class="kpi-desc">Thick FRP XPS Foam Panels</div>
+            </div>
+            <div class="glass-panel kpi-card">
+                <div class="kpi-number">30-40%<span>↓</span></div>
+                <div class="kpi-desc">Lower Procurement Costs</div>
+            </div>
+            <div class="glass-panel kpi-card">
+                <div class="kpi-number">20<span>+ Years</span></div>
+                <div class="kpi-desc">U.S. Composite Technology</div>
+            </div>
+            <div class="glass-panel kpi-card">
+                <div class="kpi-number">10-13<span> Years</span></div>
+                <div class="kpi-desc">Commercial Lifespan</div>
+            </div>
+            <div class="glass-panel kpi-card">
+                <div class="kpi-number">Intense</div>
+                <div class="kpi-desc">Condition Resistance</div>
+            </div>
+        </div>
+
+        <h2 class="section-title" style="text-align: left;">Product Highlights</h2>
+        <section class="split-section">
+            <div class="split-img-box">
+                <img src="T5 Truck冷箱展示图2 copy.jpg" alt="FRP Truck Body Details" class="split-img">
+            </div>
+            
+            <div class="highlight-list">
+                <div class="highlight-item">
+                    <h3>Advanced Structural Integrity & Seals</h3>
+                    <p>Built with structural adhesive sealing and reinforced corners to completely eliminate thermal bridges, ensuring total internal temperature stability regardless of exterior conditions.</p>
+                </div>
+                
+                <div class="highlight-item">
+                    <h3>Customizable Modular Design & Fast Assembly</h3>
+                    <p>Offers highly flexible panel thicknesses ranging from 10mm to 70mm, alongside a practical structural design that guarantees a fast, straightforward installation process for bodybuilders.</p>
+                </div>
+                
+                <div class="highlight-item">
+                    <h3>Safe & Durable Interior Surfaces</h3>
+                    <p>Features specialized anti-slip floor treatments and advanced anti-UV topcoats that not only simplify daily maintenance but also maximize loading, unloading, and transport safety.</p>
+                </div>
+            </div>
+        </section>
+
+        <h2 class="section-title">Real-World Validation</h2>
+        <div class="cases-grid">
+            <div class="case-card">
+                <span class="case-tag">Case Study 1</span>
+                <h3>Severe Cold Chain Transport in Extreme Hot Climates</h3>
+                <p>A Latin American fleet deployed the Shentou Cool Box to transport temperature-sensitive pharmaceuticals across regions with high ambient heat. The advanced XPS insulation core maintained strict internal cooling standards, ensuring zero product spoilage and significantly reducing operational risks.</p>
+            </div>
+            
+            <div class="case-card">
+                <span class="case-tag">Case Study 2</span>
+                <h3>High-Corrosion Coastal Distribution Logistics</h3>
+                <p>A multi-stop fresh grocery delivery network utilized the FRP truck body along demanding coastal highway routes. Despite prolonged exposure to intense UV light and corrosive salt-fog, the panels showed no signs of fading or embrittlement, delivering maximum long-term durability.</p>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
